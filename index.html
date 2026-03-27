@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dra. Ivana Leon - Odontología</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración personalizada de Tailwind para el color del logo -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#b2d235', // El color verde lima del logo
+                            dark: '#1a1a1a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Importar fuentes de Google Fonts para simular el logo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .font-cursive { font-family: 'Caveat', cursive; }
+        .font-sans-brand { font-family: 'Montserrat', sans-serif; }
+    </style>
+</head>
+<body class="bg-white font-sans text-slate-900 selection:bg-brand-green selection:text-white">
+
+    <!-- 1. Navbar -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/95 py-3">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                
+                <!-- Logo Recreado -->
+                <div class="flex items-center gap-3">
+                    <!-- Icono Geométrico con 'il' -->
+                    <div class="relative flex items-center justify-center w-14 h-14">
+                        <!-- Forma de diente geométrico en SVG -->
+                        <svg class="absolute inset-0 w-full h-full text-brand-green" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+                            <path d="M50 15 L85 40 L65 90 L50 70 L35 90 L15 40 Z" />
+                            <path d="M15 40 L50 70 L85 40" />
+                            <path d="M50 15 L50 70" />
+                        </svg>
+                        <!-- Letras 'il' -->
+                        <span class="relative z-10 text-brand-dark text-4xl font-cursive mt-2 ml-1">il</span>
+                    </div>
+                    
+                    <!-- Texto del Logo -->
+                    <div class="flex flex-col justify-center">
+                        <span class="text-3xl font-cursive text-brand-dark leading-none tracking-wide">Ivana Leon</span>
+                        <span class="text-[0.65rem] font-sans-brand font-bold text-brand-dark tracking-[0.25em] uppercase mt-1 ml-1">Odontologia</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#inicio" class="text-sm font-sans-brand text-slate-600 hover:text-brand-green transition-colors">Inicio</a>
+                    <a href="#nosotros" class="text-sm font-sans-brand text-slate-600 hover:text-brand-green transition-colors">Nosotros</a>
+                    <a href="#servicios" class="text-sm font-sans-brand text-slate-600 hover:text-brand-green transition-colors">Servicios</a>
+                    <a href="#testimonios" class="text-sm font-sans-brand text-slate-600 hover:text-brand-green transition-colors">Testimonios</a>
+                    <a href="#contacto" class="text-sm font-sans-brand text-slate-600 hover:text-brand-green transition-colors">Contacto</a>
+                    <a href="#contacto" class="bg-brand-green hover:bg-[#9cbd2f] text-brand-dark px-6 py-2.5 rounded-full font-sans-brand font-bold transition-colors shadow-sm shadow-lime-200">
+                        Reservar turno
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="md:hidden text-slate-600">
+                    <i data-lucide="menu" id="menu-icon" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Nav Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white border-t border-slate-100 shadow-lg">
+            <div class="flex flex-col px-4 py-6 gap-4">
+                <a href="#inicio" class="mobile-link text-base font-sans-brand text-slate-600 hover:text-brand-green">Inicio</a>
+                <a href="#nosotros" class="mobile-link text-base font-sans-brand text-slate-600 hover:text-brand-green">Nosotros</a>
+                <a href="#servicios" class="mobile-link text-base font-sans-brand text-slate-600 hover:text-brand-green">Servicios</a>
+                <a href="#testimonios" class="mobile-link text-base font-sans-brand text-slate-600 hover:text-brand-green">Testimonios</a>
+                <a href="#contacto" class="mobile-link text-base font-sans-brand text-slate-600 hover:text-brand-green">Contacto</a>
+                <a href="#contacto" class="mobile-link bg-brand-green text-brand-dark text-center px-6 py-3 rounded-xl font-sans-brand font-bold mt-2">
+                    Reservar turno
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section id="inicio" class="pt-32 lg:pt-40 pb-20 lg:pb-32 bg-slate-50 relative overflow-hidden">
+            <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/3 w-96 h-96 bg-brand-green rounded-full blur-[100px] opacity-20"></div>
+            <div class="absolute bottom-0 left-0 translate-y-1/3 -translate-x-1/3 w-96 h-96 bg-emerald-100 rounded-full blur-[100px] opacity-40"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#f4f8e6] text-[#7a9123] text-sm font-semibold mb-6">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Odontología General e Implantes</span>
+                        </div>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-brand-dark leading-tight mb-6">
+                            Cuidamos tu sonrisa, <span class="text-brand-green">protegemos tu salud.</span>
+                        </h1>
+                        <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                            Atención profesional con la Dra. Ivana Leon. Somos especialistas en cirugía, prótesis, blanqueamientos y rehabilitación integral con implantes.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="#contacto" class="bg-brand-green hover:bg-[#9cbd2f] text-brand-dark text-center px-8 py-3.5 rounded-full font-bold text-lg transition-all shadow-lg shadow-lime-200/50 flex items-center justify-center gap-2">
+                                Solicitar una cita <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#servicios" class="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-center px-8 py-3.5 rounded-full font-bold text-lg transition-all flex items-center justify-center">
+                                Ver servicios
+                            </a>
+                        </div>
+                        
+                        <div class="mt-10 flex items-center gap-6 pt-6 border-t border-slate-200">
+                            <div class="flex -space-x-3">
+                                <img src="https://i.pravatar.cc/100?img=21" alt="Paciente" class="w-10 h-10 rounded-full border-2 border-white object-cover" />
+                                <img src="https://i.pravatar.cc/100?img=22" alt="Paciente" class="w-10 h-10 rounded-full border-2 border-white object-cover" />
+                                <img src="https://i.pravatar.cc/100?img=23" alt="Paciente" class="w-10 h-10 rounded-full border-2 border-white object-cover" />
+                            </div>
+                            <div class="text-sm">
+                                <div class="flex text-yellow-400">
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                    <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                </div>
+                                <p class="text-slate-600 font-medium mt-1">Calificación 5.0 en Google Reviews</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative hidden lg:block">
+                        <div class="absolute inset-0 bg-brand-green rounded-[3rem] rotate-3 opacity-20"></div>
+                        <img 
+                            src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&q=80&w=1000" 
+                            alt="Paciente sonriendo en consulta odontológica" 
+                            class="relative z-10 rounded-[3rem] shadow-2xl object-cover h-[600px] w-full"
+                        />
+                        <!-- Floating badge -->
+                        <div class="absolute bottom-10 -left-10 bg-white p-6 rounded-2xl shadow-xl z-20 flex items-center gap-4">
+                            <div class="bg-[#f4f8e6] text-[#7a9123] p-3 rounded-full">
+                                <i data-lucide="calendar-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-500 font-bold uppercase tracking-wider">Atención</p>
+                                <p class="text-lg font-bold text-slate-800">Turnos Previos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Sobre Nosotros -->
+        <section id="nosotros" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="relative order-2 lg:order-1">
+                        <img 
+                            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800" 
+                            alt="Equipo odontológico" 
+                            class="rounded-3xl shadow-xl object-cover"
+                        />
+                        <div class="absolute -bottom-8 -right-8 bg-brand-green text-brand-dark p-8 rounded-3xl hidden md:block shadow-lg">
+                            <p class="text-4xl font-extrabold mb-1">5.0</p>
+                            <div class="flex text-yellow-500 mb-1">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="font-bold">Estrellas en Google</p>
+                        </div>
+                    </div>
+                    
+                    <div class="order-1 lg:order-2">
+                        <h2 class="text-[#7a9123] font-bold tracking-wider uppercase text-sm mb-3">Dra. Ivana Leon</h2>
+                        <h3 class="text-3xl md:text-4xl font-bold text-brand-dark mb-6 leading-tight">
+                            Calidez humana y excelencia técnica
+                        </h3>
+                        <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                            En nuestro consultorio priorizamos brindarte un ambiente donde te sientas escuchado y seguro. Nos destacamos por la precisión en cada procedimiento, desde odontología general hasta rehabilitaciones complejas con implantes. Nos enorgullece ser un espacio respetuoso y amigable con todos nuestros pacientes.
+                        </p>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="text-brand-green w-6 h-6"></i>
+                                <span class="text-slate-700 font-medium">Habilidad técnica y profesionalismo</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="text-brand-green w-6 h-6"></i>
+                                <span class="text-slate-700 font-medium">Calidad premium en implantes y prótesis</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="text-brand-green w-6 h-6"></i>
+                                <span class="text-slate-700 font-medium">Excelente atención y calidez humana</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i data-lucide="check-circle-2" class="text-brand-green w-6 h-6"></i>
+                                <span class="text-slate-700 font-medium">Ambiente cómodo, seguro y amigable</span>
+                            </li>
+                        </ul>
+                        
+                        <a href="#contacto" class="inline-flex items-center gap-2 text-[#7a9123] font-bold hover:text-[#5a6b1a] transition-colors">
+                            Reserva tu consulta <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Servicios -->
+        <section id="servicios" class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-[#7a9123] font-bold tracking-wider uppercase text-sm mb-3">Nuestras Especialidades</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold text-brand-dark mb-4">Servicios Odontológicos</h3>
+                    <p class="text-slate-600 text-lg">Ofrecemos soluciones completas y de excelencia para todas tus necesidades bucales.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Servicio 1 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-16 h-16 bg-[#f4f8e6] text-[#7a9123] rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-green group-hover:text-brand-dark transition-colors">
+                            <i data-lucide="stethoscope" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-dark mb-3">Odontología General</h4>
+                        <p class="text-slate-600 leading-relaxed mb-6">Atención integral de primer nivel para mantener la salud bucal de toda la familia.</p>
+                        <a href="#contacto" class="text-[#7a9123] font-semibold inline-flex items-center gap-1 group-hover:text-[#5a6b1a]">
+                            Consultar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Servicio 2 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-16 h-16 bg-[#f4f8e6] text-[#7a9123] rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-green group-hover:text-brand-dark transition-colors">
+                            <i data-lucide="activity" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-dark mb-3">Cirugía</h4>
+                        <p class="text-slate-600 leading-relaxed mb-6">Procedimientos quirúrgicos precisos, seguros y con el máximo cuidado postoperatorio.</p>
+                        <a href="#contacto" class="text-[#7a9123] font-semibold inline-flex items-center gap-1 group-hover:text-[#5a6b1a]">
+                            Consultar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Servicio 3 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-16 h-16 bg-[#f4f8e6] text-[#7a9123] rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-green group-hover:text-brand-dark transition-colors">
+                            <i data-lucide="shield-alert" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-dark mb-3">Prótesis Dentales</h4>
+                        <p class="text-slate-600 leading-relaxed mb-6">Soluciones a medida para recuperar la perfecta funcionalidad y estética de tu boca.</p>
+                        <a href="#contacto" class="text-[#7a9123] font-semibold inline-flex items-center gap-1 group-hover:text-[#5a6b1a]">
+                            Consultar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Servicio 4 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-16 h-16 bg-[#f4f8e6] text-[#7a9123] rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-green group-hover:text-brand-dark transition-colors">
+                            <i data-lucide="sparkles" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-dark mb-3">Blanqueamientos</h4>
+                        <p class="text-slate-600 leading-relaxed mb-6">Tratamientos profesionales seguros para devolverle el brillo natural a tus dientes.</p>
+                        <a href="#contacto" class="text-[#7a9123] font-semibold inline-flex items-center gap-1 group-hover:text-[#5a6b1a]">
+                            Consultar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Servicio 5 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-16 h-16 bg-[#f4f8e6] text-[#7a9123] rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-green group-hover:text-brand-dark transition-colors">
+                            <i data-lucide="smile" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-dark mb-3">Rehabilitación con Implantes</h4>
+                        <p class="text-slate-600 leading-relaxed mb-6">Recupera tu sonrisa con implantes de alta calidad, durabilidad y precisión técnica.</p>
+                        <a href="#contacto" class="text-[#7a9123] font-semibold inline-flex items-center gap-1 group-hover:text-[#5a6b1a]">
+                            Consultar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <!-- Servicio 6 -->
+                    <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-xl transition-all duration-300 group">
+                        <div class="w-16 h-16 bg-[#f4f8e6] text-[#7a9123] rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brand-green group-hover:text-brand-dark transition-colors">
+                            <i data-lucide="clock" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-brand-dark mb-3">Tratamiento del Bruxismo</h4>
+                        <p class="text-slate-600 leading-relaxed mb-6">Placas de descanso y terapias personalizadas para proteger tus dientes y articulaciones.</p>
+                        <a href="#contacto" class="text-[#7a9123] font-semibold inline-flex items-center gap-1 group-hover:text-[#5a6b1a]">
+                            Consultar <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Testimonios -->
+        <section id="testimonios" class="py-24 bg-brand-dark text-white relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full bg-brand-green/10 mix-blend-screen pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-16">
+                    <h2 class="text-brand-green font-bold tracking-wider uppercase text-sm mb-3">Google Reviews</h2>
+                    <h3 class="text-3xl md:text-4xl font-bold mb-4">Lo que dicen nuestros pacientes</h3>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Testimonio 1 -->
+                    <div class="bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="flex text-yellow-400 mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-slate-300 text-lg italic mb-6">"Quisiera destacar la habilidad técnica, profesionalismo y calidez humana. Los procedimientos que me realicé fueron precisos y la calidad del implante es muy buena."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-brand-green rounded-full flex items-center justify-center font-bold text-xl text-brand-dark">L</div>
+                            <div>
+                                <h4 class="font-bold text-white">Lea Sanchez</h4>
+                                <p class="text-brand-green text-sm">Reseña verificada</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonio 2 -->
+                    <div class="bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="flex text-yellow-400 mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-slate-300 text-lg italic mb-6">"Agradezco su atención 👍 muy buena profesional!! Invito a sumarse. Felicitaciones Dra 👏💪🙌♥️"</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-brand-green rounded-full flex items-center justify-center font-bold text-xl text-brand-dark">A</div>
+                            <div>
+                                <h4 class="font-bold text-white">Adela Alvarenga</h4>
+                                <p class="text-brand-green text-sm">Reseña verificada</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Testimonio 3 -->
+                    <div class="bg-white/5 backdrop-blur-lg p-8 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
+                        <div class="flex text-yellow-400 mb-4">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-slate-300 text-lg italic mb-6">"Muy recomendable, excelente profesional. Un trato impecable de principio a fin."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-brand-green rounded-full flex items-center justify-center font-bold text-xl text-brand-dark">A</div>
+                            <div>
+                                <h4 class="font-bold text-white">Andrea Vanina Calderón</h4>
+                                <p class="text-brand-green text-sm">Reseña verificada</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Galería -->
+        <section class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-brand-dark mb-4">Nuestras instalaciones</h2>
+                    <p class="text-slate-600">Espacios diseñados para tu confort y tranquilidad.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="aspect-square overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?auto=format&fit=crop&q=80&w=600" alt="Instalaciones" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+                    </div>
+                    <div class="aspect-square overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&q=80&w=600" alt="Instalaciones" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+                    </div>
+                    <div class="aspect-square overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&q=80&w=600" alt="Instalaciones" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+                    </div>
+                    <div class="aspect-square overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&q=80&w=600" alt="Instalaciones" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Contacto y Reservas -->
+        <section id="contacto" class="py-24 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-[2.5rem] shadow-xl overflow-hidden flex flex-col lg:flex-row border border-slate-100">
+                    
+                    <!-- Formulario -->
+                    <div class="p-8 md:p-12 lg:w-1/2">
+                        <h2 class="text-3xl font-bold text-brand-dark mb-2">Reserva tu turno</h2>
+                        <p class="text-slate-600 mb-8">Completá tus datos y envianos un mensaje directo por WhatsApp para coordinar tu cita.</p>
+                        
+                        <!-- Formulario real conectado a WhatsApp -->
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">Nombre</label>
+                                    <input id="wp-nombre" required type="text" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#25D366] focus:border-transparent outline-none transition-all" placeholder="Tu nombre" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-slate-700 mb-2">Apellido</label>
+                                    <input id="wp-apellido" required type="text" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#25D366] focus:border-transparent outline-none transition-all" placeholder="Tu apellido" />
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-2">Motivo de la consulta</label>
+                                <select id="wp-motivo" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:ring-2 focus:ring-[#25D366] focus:border-transparent outline-none transition-all bg-white">
+                                    <option value="Odontología General">Odontología General</option>
+                                    <option value="Dolor / Urgencia">Dolor / Urgencia</option>
+                                    <option value="Prótesis / Implantes">Prótesis / Implantes</option>
+                                    <option value="Blanqueamiento">Blanqueamiento</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="w-full bg-[#25D366] hover:bg-[#1ebd5c] text-white font-bold py-4 rounded-xl transition-colors shadow-lg shadow-green-200 text-lg flex items-center justify-center gap-2">
+                                <i data-lucide="message-circle" class="w-6 h-6"></i> Consultar por WhatsApp
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Info y Mapa -->
+                    <div class="bg-brand-dark text-white p-8 md:p-12 lg:w-1/2 relative">
+                        <div class="relative z-10 h-full flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-2xl font-bold mb-8 text-white">Datos de Contacto</h3>
+                                
+                                <div class="space-y-6 mb-10">
+                                    <div class="flex items-start gap-4">
+                                        <div class="bg-white/10 p-3 rounded-lg"><i data-lucide="map-pin" class="text-brand-green w-6 h-6"></i></div>
+                                        <div>
+                                            <h4 class="font-semibold text-brand-green">Dirección</h4>
+                                            <p class="text-slate-300">Fray Luis Beltran, esq. Pellegrini 694<br/>U9100 Trelew, Chubut</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div class="bg-white/10 p-3 rounded-lg"><i data-lucide="phone" class="text-brand-green w-6 h-6"></i></div>
+                                        <div>
+                                            <h4 class="font-semibold text-brand-green">Teléfono</h4>
+                                            <p class="text-slate-300">0280 485-5513</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4">
+                                        <div class="bg-white/10 p-3 rounded-lg"><i data-lucide="clock" class="text-brand-green w-6 h-6"></i></div>
+                                        <div>
+                                            <h4 class="font-semibold text-brand-green">Horarios</h4>
+                                            <p class="text-slate-300">Lunes a Viernes<br/><span class="text-sm opacity-80">(Atención con turno previo)</span></p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-4 pt-4 border-t border-white/10">
+                                        <div class="bg-white/10 p-3 rounded-lg"><i data-lucide="smile" class="text-brand-green w-6 h-6"></i></div>
+                                        <div>
+                                            <h4 class="font-semibold text-brand-green">Espacio Seguro</h4>
+                                            <p class="text-slate-300">Amigable con LGBTQ+</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mapa de Trelew centrado aprox en Fray Luis Beltran -->
+                            <div class="w-full h-48 rounded-xl overflow-hidden border border-white/20">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2946.3359654167527!2d-65.31682392348301!3d-43.25206257112217!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85dfcb9ed503672f%3A0xcdaaa8dcf19db583!2sFray%20Luis%20Beltran%20%26%20Carlos%20Pellegrini%2C%20Trelew%2C%20Chubut!5e0!3m2!1ses!2sar!4v1710000000000!5m2!1ses!2sar"
+                                    width="100%" 
+                                    height="100%" 
+                                    style="border:0;" 
+                                    allowfullscreen="" 
+                                    loading="lazy" 
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    title="Mapa del consultorio en Trelew"
+                                ></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="bg-brand-dark text-slate-400 py-12 border-t border-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8 border-b border-slate-800 pb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="relative flex items-center justify-center w-12 h-12">
+                            <svg class="absolute inset-0 w-full h-full text-brand-green" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round">
+                                <path d="M50 15 L85 40 L65 90 L50 70 L35 90 L15 40 Z" />
+                                <path d="M15 40 L50 70 L85 40" />
+                                <path d="M50 15 L50 70" />
+                            </svg>
+                            <span class="relative z-10 text-white text-3xl font-cursive mt-1.5 ml-1">il</span>
+                        </div>
+                        <div class="flex flex-col justify-center">
+                            <span class="text-3xl font-cursive text-white leading-none tracking-wide">Ivana Leon</span>
+                            <span class="text-[0.65rem] font-sans-brand font-bold text-brand-green tracking-[0.25em] uppercase mt-1 ml-1">Odontologia</span>
+                        </div>
+                    </div>
+                    <p class="mb-6 max-w-sm">Habilidad técnica, profesionalismo y calidez humana. Brindamos salud, estética y bienestar en Trelew.</p>
+                    <div class="flex gap-4">
+                        <a href="https://instagram.com" target="_blank" rel="noreferrer" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-brand-green hover:text-brand-dark transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center hover:bg-brand-green hover:text-brand-dark transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Enlaces Rápidos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#inicio" class="hover:text-brand-green transition-colors">Inicio</a></li>
+                        <li><a href="#nosotros" class="hover:text-brand-green transition-colors">Sobre Nosotros</a></li>
+                        <li><a href="#servicios" class="hover:text-brand-green transition-colors">Tratamientos</a></li>
+                        <li><a href="#testimonios" class="hover:text-brand-green transition-colors">Testimonios</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm tracking-wider">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-brand-green transition-colors">Términos y Condiciones</a></li>
+                        <li><a href="#" class="hover:text-brand-green transition-colors">Política de Privacidad</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-sm text-center md:text-left flex flex-col md:flex-row justify-between items-center">
+                <p id="copyright-year">© Dra. Ivana Leon Odontología. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LÓGICA DE INTERACTIVIDAD -->
+    <script>
+        // 1. Inicializar íconos de Lucide
+        lucide.createIcons();
+
+        // 2. Establecer año actual en el footer
+        document.getElementById('copyright-year').textContent = `© ${new Date().getFullYear()} Dra. Ivana Leon Odontología. Todos los derechos reservados.`;
+
+        // 3. Lógica del scroll para el Navbar
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.remove('bg-white/95', 'py-3');
+                navbar.classList.add('bg-white', 'shadow-md', 'py-2');
+            } else {
+                navbar.classList.add('bg-white/95', 'py-3');
+                navbar.classList.remove('bg-white', 'shadow-md', 'py-2');
+            }
+        });
+
+        // 4. Lógica del Menú Móvil
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons(); // Recargar el ícono para que cambie de menú a 'X'
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+
+        // Cerrar menú móvil al hacer click en un enlace
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if(isMenuOpen) toggleMenu();
+            });
+        });
+
+        // 5. Lógica de envío a WhatsApp
+        const contactForm = document.getElementById('contact-form');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // Evitar recarga de página para poder procesar los datos
+            
+            // Obtener los valores que el usuario escribió
+            const nombre = document.getElementById('wp-nombre').value;
+            const apellido = document.getElementById('wp-apellido').value;
+            const motivo = document.getElementById('wp-motivo').value;
+
+            // Número de WhatsApp: Código de Argentina (549) + El número exacto de la doctora
+            const numeroWhatsapp = "549" + "2804855513";
+
+            // Construir el texto del mensaje (los asteriscos * hacen que el texto se ponga en negrita en WhatsApp)
+            const mensaje = `¡Hola Dra. Ivana! Mi nombre es ${nombre} ${apellido}. Me comunico desde su página web porque me gustaría consultar por: *${motivo}*.`;
+
+            // Codificar el texto para que pueda viajar por una URL (reemplaza espacios por %20, etc.)
+            const urlCodificada = `https://wa.me/${numeroWhatsapp}?text=${encodeURIComponent(mensaje)}`;
+
+            // Abrir WhatsApp en una nueva pestaña (detecta si es PC o celular)
+            window.open(urlCodificada, '_blank');
+        });
+    </script>
+</body>
+</html>
